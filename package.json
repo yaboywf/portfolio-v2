@@ -27,7 +27,7 @@
 	"devDependencies": {
 		"@preact/preset-vite": "^2.10.6",
 		"@types/node": "^26.6.11",
-		"@yaboywf/font-subsetter": "^1.1.5",
+		"@yaboywf/font-subsetter": "^1.1.6",
 		"eslint-plugin-no-unsanitized": "^4.1.5",
 		"eslint-plugin-security": "^4.2.1",
 		"node-addon-api": "^8.9.2",
