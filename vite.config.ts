@@ -2,6 +2,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 import { imagetools } from "vite-imagetools";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig, lazyPlugins } from "vite-plus";
+import type {} from "@yaboywf/font-subsetter/vite";
 import preact from "@preact/preset-vite";
 
 export default defineConfig({
@@ -125,4 +126,18 @@ export default defineConfig({
             },
         }),
     ]),
+
+    fontSubset: {
+        scanDirs: ["src", "public"],
+
+        outputDirectory: "public/webfonts",
+
+        cssDirectory: "src/",
+
+        extensions: [".js", ".jsx", ".ts", ".tsx", ".css", ".scss", ".html"],
+
+        fonts: ["brands", "regular"],
+
+        include: ["regular:fa-code", "regular:fa-server", "regular:fa-database", "regular:fa-mobile", "regular:fa-gamepad", "regular:fa-infinity"],
+    },
 });
