@@ -1,5 +1,7 @@
 import { Icon } from "@iconify-icon/react";
+import { Icon as CustomIcon } from "@yaboywf/font-subsetter/react";
 import { useRef, useEffect, useState } from "preact/hooks";
+import type { ComponentProps } from "preact";
 import data from "./techstack.json";
 import styles from "./techstack.module.css";
 
@@ -10,14 +12,14 @@ type Item = {
     custom?: boolean;
 };
 
-const icons: Record<Category, string> = {
-    Frontend: "fa-code",
-    Backend: "fa-server",
-    Databases: "fa-database",
-    DevOps: "fa-infinity",
-    Mobile: "fa-mobile",
-    "Game Development": "fa-gamepad",
-};
+const icons = {
+    Frontend: "code",
+    Backend: "server",
+    Databases: "database",
+    DevOps: "infinity",
+    Mobile: "mobile",
+    "Game Development": "gamepad",
+} as const satisfies Record<Category, ComponentProps<typeof CustomIcon>["icon"]>;
 
 export default function Techstack() {
     const gridRef = useRef<HTMLDivElement>(null);
@@ -46,15 +48,15 @@ export default function Techstack() {
 
     return (
         <div class={styles.techstack_container}>
-            <i class="fa-regular fa-terminal"></i>
+            <CustomIcon style="regular" icon="terminal" />
             <h2>Tech Stack</h2>
             <p>Tools I use to design, build and ship products</p>
 
             <div class={styles.techstack_grid} ref={gridRef}>
                 {Object.entries(data).map(([key, value], i) => (
-                    <div class={styles.techstack_group} key={key} style={{ animationDelay: `${i * 200}ms` }}>
+                    <div class={styles.techstack_group} key={key} style={{ transitionDelay: `${i * 200}ms` }}>
                         <div class={styles.techstack_header}>
-                            <i class={`fa-regular ${icons[key as Category]}`}></i>
+                            <CustomIcon style="regular" icon={icons[key as Category]} />
                             <h3>{key}</h3>
                         </div>
                         <div class={styles.techstack_items}>
@@ -63,7 +65,7 @@ export default function Techstack() {
                                     {item.custom ? (
                                         <img src={`/techstack/${item.icon}.svg`} width="25" height="25" loading="lazy" alt={item.name} />
                                     ) : showIcons ? (
-                                        <Icon icon={item.icon} width="25" height="25" />
+                                        <Icon icon={item.icon} width="25" height="25" noobserver />
                                     ) : (
                                         <span className={styles.icon_placeholder} aria-hidden="true" />
                                     )}

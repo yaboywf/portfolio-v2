@@ -1,5 +1,4 @@
 import type { ProjectType, SelectedProject } from "./Project";
-import type { Dispatch, StateUpdater } from "preact/hooks";
 import styles from "./project.module.css";
 
 const jxlImages = import.meta.glob("../../assets/projects/*.{jpg,jpeg,png,webp}", {
@@ -23,12 +22,12 @@ type Props = {
     gridColumn?: string;
     gridRow?: string;
     project: ProjectType;
+    index: number;
     anchorName: string;
     selected: SelectedProject | null;
-    setSelected: Dispatch<StateUpdater<SelectedProject | null>>;
 };
 
-const ProjectCard = ({ gridColumn, gridRow, project, anchorName, selected, setSelected }: Props) => {
+const ProjectCard = ({ gridColumn, gridRow, project, anchorName, selected, index }: Props) => {
     return (
         <button
             style={{
@@ -37,11 +36,8 @@ const ProjectCard = ({ gridColumn, gridRow, project, anchorName, selected, setSe
                 ...(gridRow && { "grid-row": gridRow }),
                 opacity: selected?.project.title === project.title ? "0" : "1",
             }}
+            data-project-index={index}
             class={styles.project_card}
-            onClick={() => {
-                if (project.title === "View More Projects") window.open("https://github.com/yaboywf?tab=repositories", "_blank");
-                else setSelected({ project, anchorName });
-            }}
         >
             {project.image && (
                 <picture>

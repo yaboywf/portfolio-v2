@@ -95,6 +95,19 @@
 	}
 }
 
+.typewriter {
+    display: grid;
+
+    > pre {
+        grid-area: 1 / 1;
+    }
+
+    > pre:first-child {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
 @media screen and (max-width: 800px) {
 	.terminal_container {
 		margin: 0 20px !important;

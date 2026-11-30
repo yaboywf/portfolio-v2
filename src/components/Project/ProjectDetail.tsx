@@ -1,5 +1,6 @@
 import { lenis } from "../Lenis/smooth-scroll";
 import { getProjectImage } from "./ProjectCard";
+import { Icon } from "@yaboywf/font-subsetter/react";
 import { useEffect, useRef, type Dispatch, type StateUpdater } from "preact/hooks";
 import type { SelectedProject } from "./Project";
 import styles from "./project.module.css";
@@ -74,14 +75,14 @@ const ProjectDetail = ({ selected, setSelected }: Props) => {
                 {selected.project.link && (
                     <button>
                         <a href={selected.project.link} target="_blank" aria-label="View Project">
-                            <i className="fa-regular fa-arrow-up-right-from-square"></i>
+                            <Icon style="regular" icon="arrow-up-right-from-square" />
                             <span>View Project</span>
                         </a>
                     </button>
                 )}
 
                 <button onClick={handleClose} type="button" aria-label="Close project details">
-                    <i className="fa-regular fa-xmark" aria-hidden="true"></i>
+                    <Icon style="regular" icon="xmark" aria-hidden="true" />
                 </button>
             </div>
         </div>

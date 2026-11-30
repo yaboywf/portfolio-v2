@@ -1,3 +1,4 @@
+import { Icon } from "@yaboywf/font-subsetter/react";
 import pfpJxlSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=jxl&as=srcset";
 import pfpWebp from "../../assets/pfp.png?w=800&format=webp";
 import pfpWebpSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=webp&as=srcset";
@@ -34,19 +35,19 @@ const Intro = () => {
                 <p>Year 3 student based in Singapore pursing a Diploma in Information Technology at Temasek Polytechnic.</p>
                 <div class={styles.socials}>
                     <a href="https://github.com/yaboywf" target="_blank" aria-label="View my GitHub profile">
-                        <i className="fa-brands fa-github"></i>
+                        <Icon style="brands" icon="github" />
                     </a>
                     <a href="https://www.linkedin.com/in/dylanyeowenfeng" target="_blank" aria-label="View my LinkedIn profile">
-                        <i className="fa-brands fa-linkedin-in"></i>
+                        <Icon style="brands" icon="linkedin-in" />
                     </a>
                     <a href="mailto:dylanyeowf@gmail.com" target="_blank" aria-label="Email me">
-                        <i className="fa-regular fa-envelope"></i>
+                        <Icon style="regular" icon="envelope" />
                     </a>
                     <a href="https://www.instagram.com/yaboywf/" target="_blank" aria-label="View my Instagram profile">
-                        <i className="fa-brands fa-instagram"></i>
+                        <Icon style="brands" icon="instagram" />
                     </a>
                     <a href="https://t.me/yaboywf" target="_blank" aria-label="View my Telegram profile">
-                        <i className="fa-brands fa-telegram"></i>
+                        <Icon style="brands" icon="telegram" />
                     </a>
                 </div>
 

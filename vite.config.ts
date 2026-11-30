@@ -98,7 +98,7 @@ export default defineConfig({
         }),
 
         VitePWA({
-            injectRegister: "inline",
+            injectRegister: false,
             registerType: "autoUpdate",
             workbox: {
                 navigateFallback: null,

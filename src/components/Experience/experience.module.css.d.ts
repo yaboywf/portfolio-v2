@@ -7,6 +7,7 @@ declare const styles: {
   readonly "terminal_container": string;
   readonly "terminal_header": string;
   readonly "terminal_title": string;
+  readonly "typewriter": string;
   readonly "yellow": string;
 };
 export = styles;

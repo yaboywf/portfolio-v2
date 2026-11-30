@@ -1,3 +1,4 @@
+import { Icon } from "@yaboywf/font-subsetter/react";
 import { useEffect, useRef, useState } from "preact/hooks";
 import LinkPreview from "../LinkPreview/LinkPreview";
 import Certificates from "./certificate.json";
@@ -61,14 +62,45 @@ const Certificate = () => {
         return () => observer.disconnect();
     }, []);
 
+    const showPreview = (event: MouseEvent | FocusEvent) => {
+        const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[data-index]");
+
+        if (!anchor || anchor.contains(event.relatedTarget as Node)) return;
+
+        const index = Number(anchor.dataset.index);
+
+        setHoveredLink({
+            certificate: Certificates.at(index)!,
+            anchorName: `--certificate-${index}`,
+        });
+    };
+
+    const hidePreview = (event: MouseEvent | FocusEvent) => {
+        const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[data-index]");
+
+        if (!anchor || anchor.contains(event.relatedTarget as Node)) return;
+
+        setHoveredLink(null);
+    };
+
     return (
         <div className={styles.certificate_container}>
-            <i className="fa-regular fa-file-certificate"></i>
+            <Icon style="regular" icon="file-certificate" />
             <h2>Certificates</h2>
 
-            <div className={styles.certificate_list} ref={ref} data-collapsed={collapsed}>
+            <div
+                className={styles.certificate_list}
+                ref={ref}
+                data-collapsed={collapsed}
+                // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
+                onMouseOver={showPreview}
+                // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
+                onMouseOut={hidePreview}
+                onFocusIn={showPreview}
+                onFocusOut={hidePreview}
+            >
                 {Certificates.map((cert, index) => (
-                    <div key={index} className={`${styles.certificate_item}`} style={{ animationDelay: `${index * 0.1}s` }}>
+                    <div key={index} className={`${styles.certificate_item}`} style={{ transitionDelay: `${index * 0.1}s` }}>
                         <picture>
                             <source srcSet={getImage(jxlImages, cert.image)} type="image/jxl" />
                             <img src={getImage(webpImages, cert.image)} alt={cert.title} width={50} height={50} loading="lazy" decoding="async" />
@@ -78,14 +110,13 @@ const Certificate = () => {
                         <p>{cert.issuer}</p>
                         <a
                             href={cert.link}
-                            onMouseEnter={() => setHoveredLink({ certificate: cert, anchorName: `--certificate-${index}` })}
-                            onMouseLeave={() => setHoveredLink(null)}
+                            data-index={index}
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{ anchorName: `--certificate-${index}` }}
                             aria-label={`View ${cert.title} certificate`}
                         >
-                            <i className="fa-regular fa-arrow-up-right-from-square"></i>
+                            <Icon style="regular" icon="arrow-up-right-from-square" />
                         </a>
                     </div>
                 ))}

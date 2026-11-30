@@ -1,4 +1,5 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
+import styles from "./experience.module.css";
 
 type TypewriterProps = {
     text: string;
@@ -6,18 +7,19 @@ type TypewriterProps = {
 };
 
 export default function Typewriter({ text, speed = 20 }: TypewriterProps) {
-    const [length, setLength] = useState(0);
+    const ref = useRef<HTMLPreElement>(null);
 
     useEffect(() => {
-        setLength(0);
+        const element = ref.current;
+        if (!element) return;
+
+        let index = 0;
+        element.textContent = "";
 
         if (!text.length) return;
 
-        let index = 0;
-
         const interval = window.setInterval(() => {
-            index++;
-            setLength(index);
+            element.textContent = text.slice(0, ++index);
 
             if (index >= text.length) {
                 clearInterval(interval);
@@ -27,5 +29,10 @@ export default function Typewriter({ text, speed = 20 }: TypewriterProps) {
         return () => clearInterval(interval);
     }, [text, speed]);
 
-    return <pre>{text.slice(0, length)}</pre>;
+    return (
+        <div className={styles.typewriter}>
+            <pre aria-hidden="true">{text}</pre>
+            <pre ref={ref} />
+        </div>
+    );
 }
