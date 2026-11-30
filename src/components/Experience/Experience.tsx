@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import styles from './experience.module.css'
+import { Icon } from "@yaboywf/font-subsetter/react";
+import { useEffect, useRef, useState } from "preact/hooks";
+import styles from "./experience.module.css";
 import Typewriter from "./TypeWriter";
 
 const text = `Experiences Overview
@@ -31,7 +32,7 @@ const Experience = () => {
             },
             {
                 threshold: 0.2,
-            }
+            },
         );
 
         observer.observe(element);
@@ -40,7 +41,7 @@ const Experience = () => {
 
     return (
         <div ref={sectionRef} className={styles.experience_container}>
-            <i className="fa-regular fa-briefcase"></i>
+            <Icon style="regular" icon="briefcase" />
             <h2>Work Experience</h2>
 
             <div className={styles.terminal_container}>

@@ -31,17 +31,21 @@
     margin-top: 20px;
 
     &.animate .techstack_group {
-        animation: fade-in-down 1s ease-in-out forwards;
+        opacity: 1;
+        transform: none;
     }
 }
 
 .techstack_group {
+    will-change: opacity, transform;
     padding: 20px;
     border-radius: 10px;
     background: #291754;
     border: 2px solid #544576;
     color: white;
     opacity: 0;
+    transform: translateY(-80px);
+    transition: opacity 0.5s ease-in-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 
     @supports (corner-shape: squircle) {
         corner-shape: squircle;
@@ -82,18 +86,6 @@
     width: 25px;
     height: 25px;
     flex: 0 0 25px;
-}
-
-@keyframes fade-in-down {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 @media screen and (width <=300px) {

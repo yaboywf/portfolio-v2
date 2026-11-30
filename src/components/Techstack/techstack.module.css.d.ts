@@ -1,6 +1,5 @@
 declare const styles: {
   readonly "animate": string;
-  readonly "fade-in-down": string;
   readonly "icon_placeholder": string;
   readonly "techstack_container": string;
   readonly "techstack_grid": string;

@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dylan Yeo's Portfolio" />
+    <meta name="description"
+        content="Explore Dylan Yeo's software development portfolio, featuring web applications, IT projects, technical skills, certifications and professional experience." />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <meta name="google-site-verification" content="MBRAuFGSho50iCG4bGtJvFtaIf6vyxR0Y1QELHeGwSE" />
@@ -28,6 +29,57 @@
     <meta name="twitter:image" content="https://dylanyeowf.pages.dev/apple-touch-icon.png" />
     <title>Dylan's Portfolio</title>
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://dylanyeowf.pages.dev/#person",
+                "name": "Dylan Yeo",
+                "url": "https://dylanyeowf.pages.dev/",
+                "description": "Software developer with experience in web applications and information technology.",
+                "knowsAbout": [
+                    "Software Development",
+                    "Web Development",
+                    "Information Technology"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://dylanyeowf.pages.dev/#website",
+                "name": "Dylan Yeo's Portfolio",
+                "url": "https://dylanyeowf.pages.dev/",
+                "inLanguage": "en-SG",
+                "publisher": {
+                    "@id": "https://dylanyeowf.pages.dev/#person"
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://dylanyeowf.pages.dev/#webpage",
+                "url": "https://dylanyeowf.pages.dev/",
+                "name": "Dylan Yeo | Software Developer Portfolio",
+                "isPartOf": {
+                    "@id": "https://dylanyeowf.pages.dev/#website"
+                },
+                "about": {
+                    "@id": "https://dylanyeowf.pages.dev/#person"
+                },
+                "inLanguage": "en-SG"
+            }
+        ]
+    }
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js", {
+                    scope: "/",
+                });
+            }, { once: true });
+        }
+    </script>
 </head>
 
 <body>

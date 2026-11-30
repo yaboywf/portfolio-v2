@@ -1,0 +1,13 @@
+diff --git a/src/binding.gyp b/src/binding.gyp
+index 71b2c92f00fd4b028fb4cb05221102af88862192..abb05592e32e9dbbeda2bbd2511577caa69ad495 100644
+--- a/src/binding.gyp
++++ b/src/binding.gyp
+@@ -234,7 +234,7 @@
+     ],
+     'xcode_settings': {
+       'CLANG_CXX_LANGUAGE_STANDARD': 'c++17',
+-      'MACOSX_DEPLOYMENT_TARGET': '10.15',
++      'MACOSX_DEPLOYMENT_TARGET': '27.2',
+       'GCC_ENABLE_CPP_EXCEPTIONS': 'YES',
+       'GCC_ENABLE_CPP_RTTI': 'YES',
+       'OTHER_CPLUSPLUSFLAGS': [
