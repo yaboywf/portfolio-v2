@@ -1,11 +1,12 @@
-import { Icon } from "@yaboywf/font-subsetter/react";
+import { Icon } from "@yaboywf/font-subsetter/react/stylex";
 import { useState } from "preact/hooks";
 import type { TargetedMouseEvent } from "preact";
 import Contributions from "../Contribution/Contribution";
 import Projects from "./project.json";
-import styles from "./project.module.css";
+import styles from "./project.stylex";
 import ProjectCard from "./ProjectCard";
 import ProjectDetail from "./ProjectDetail";
+import "@stylexjs/stylex";
 
 export type ProjectType = {
     title: string;
@@ -13,6 +14,8 @@ export type ProjectType = {
     link?: string;
     usage: string[];
     description: string;
+    features: string[];
+    takeaways: string[];
     rows?: string;
     columns?: string;
 };
@@ -46,14 +49,15 @@ const Project = () => {
     };
 
     return (
-        <div class={styles.project_container}>
-            <Icon style="regular" icon="diagram-project" />
-            <h2>Projects</h2>
+        <div sx={styles.container}>
+            <Icon sx={styles.icon} style="regular" icon="diagram-project" />
+
+            <h2 sx={styles.heading}>Projects</h2>
 
             <Contributions />
 
             {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-            <div class={styles.project_grid} onClick={handleProjectClick}>
+            <div sx={styles.grid} onClick={handleProjectClick}>
                 {Projects.map((project, index) => (
                     <ProjectCard
                         key={project.title}
@@ -67,7 +71,7 @@ const Project = () => {
                 ))}
             </div>
 
-            {selected && <div className={styles.overlay} />}
+            {selected && <div sx={styles.overlay} />}
 
             {selected && <ProjectDetail selected={selected} setSelected={setSelected} />}
         </div>

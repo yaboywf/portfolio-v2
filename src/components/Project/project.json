@@ -1,21 +1,64 @@
 [
     {
-        "title": "The Boys' Brigade 21st Company Website",
-        "description": "A unified digital portal built for the 21st Singapore Company of The Boys’ Brigade. It streamlines parade planning, attendance tracking, uniform inspections, awards, reporting, resources, and member profiles within a secure role-based system for Boys, Primers, Volunteers, and Officers.",
-        "usage": [
-            "Next JS",
-            "SCSS",
-            "PostgreSQL",
-            "Web Push"
+        "title": "The Boys' Brigade 21st Company Portal",
+        "description": "A full-stack digital management portal developed for the 21st Singapore Company of The Boys' Brigade. It centralises parade planning, attendance tracking, uniform inspections, awards, reports and member management into a unified platform. Designed for real organisational use, the system provides role-based access for Boys, Primers, Volunteers and Officers.",
+        "features": [
+            "Role-based access control for Boys, Primers, Volunteers and Officers",
+            "Parade scheduling, planning and attendance management",
+            "Uniform inspection recording and performance tracking",
+            "Award and achievement management",
+            "Administrative reporting and record management",
+            "Centralised member profiles and organisational resources",
+            "Web Push notifications for important updates",
+            "PostgreSQL database integration for persistent data storage",
+            "Responsive interface with reusable components and StyleX styling"
         ],
-        "image": "bbwebsite.webp",
-        "link": "https://github.com/The-Boys-Brigade-21st-Company/BB-21st-Portal",
+        "takeaways": [
+            "Developed a full-stack application for real organisational requirements",
+            "Designed and implemented role-based authentication and authorisation",
+            "Modelled relational data and relationships using PostgreSQL",
+            "Built administrative workflows for managing attendance, parades and member records",
+            "Implemented server-side operations and database integration",
+            "Explored Web Push notifications and Progressive Web App capabilities",
+            "Applied reusable component architecture and StyleX styling",
+            "Gained experience designing maintainable systems with multiple user roles and complex business requirements"
+        ],
+        "usage": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "StyleX",
+            "PostgreSQL",
+            "Web Push",
+            "PWA"
+        ],
+        "image": "bbwebsite.png",
         "columns": "span 2",
         "rows": "span 2"
     },
     {
         "title": "Teach & Tackle",
-        "description": "Cloud-based website that provides a platform for students mentor each other. Diploma Assignment.",
+        "description": "Teach & Tackle is a peer-learning platform that connects students based on their academic strengths and weaknesses. Originally developed using HTML, CSS and JavaScript with a serverless AWS architecture, the application was subsequently rebuilt using React, Express.js and MongoDB as part of a separate diploma assignment.",
+        "features": [
+            "Student matching based on complementary academic strengths and weaknesses",
+            "Peer-learning session scheduling and request management",
+            "User authentication and account management using AWS Cognito",
+            "Serverless backend architecture using AWS Lambda and API Gateway",
+            "NoSQL data storage using AWS DynamoDB",
+            "Cloud storage using AWS S3",
+            "Email integration using AWS SES",
+            "Rebuilt using React, Express.js and MongoDB with Microsoft authentication",
+            "AI-powered learning assistance using Gemini"
+        ],
+        "takeaways": [
+            "Designed and developed a serverless cloud application using AWS services",
+            "Integrated cloud-based authentication and identity management",
+            "Developed REST APIs using AWS Lambda and API Gateway",
+            "Gained experience with NoSQL database design and operations",
+            "Integrated multiple AWS services into a unified application",
+            "Migrated a vanilla JavaScript application to a component-based React architecture",
+            "Gained experience with both serverless and traditional backend architectures"
+        ],
         "usage": [
             "HTML",
             "CSS",
@@ -25,42 +68,127 @@
             "AWS S3",
             "AWS DynamoDB",
             "AWS API Gateway",
-            "AWS SES"
+            "AWS SES",
+            "React",
+            "Express.js",
+            "MongoDB",
+            "Microsoft Entra ID",
+            "Gemini API"
         ],
-        "image": "teachtackle.webp",
+        "image": "teachtackle.png",
         "link": "https://github.com/yaboywf/CADV-Project",
         "columns": "span 2"
     },
     {
         "title": "Multiplayer Rock Paper Scissors",
-        "description": "Multiplayer game that allows users to play against each other. Uses Socket.io for real-time communication.",
+        "description": "A real-time multiplayer web game developed to explore WebSocket communication across multiple devices using Socket.IO. Players can connect from separate browsers or devices, get matched into game rooms, and compete in Rock Paper Scissors with synchronised moves and results.",
+        "features": [
+            "Real-time bidirectional communication using Socket.IO",
+            "Multiplayer gameplay across different devices and browsers",
+            "Automatic matchmaking through a player waiting queue",
+            "Isolated game rooms for paired players",
+            "Real-time synchronisation of player moves and game results",
+            "Server-side game logic for determining round winners",
+            "Real-time messaging between connected players",
+            "Socket connection and disconnection event handling"
+        ],
+        "takeaways": [
+            "Implemented real-time client-server communication using WebSockets and Socket.IO",
+            "Learned how Socket.IO events transmit data between connected devices",
+            "Developed server-side matchmaking and room management",
+            "Synchronised multiplayer game state across separate clients",
+            "Explored event-driven programming and asynchronous communication",
+            "Handled socket connections, disconnections and multiplayer interactions",
+            "Gained experience developing real-time applications using React and Node.js"
+        ],
         "usage": [
-            "React JS",
+            "React",
+            "JavaScript",
             "SCSS",
-            "NodeJS (Socket.io)"
+            "Node.js",
+            "Socket.IO",
+            "WebSockets",
+            "Vite"
         ],
         "image": "rps.webp",
         "link": "https://github.com/yaboywf/multiplayer-rock-paper-scissors"
     },
     {
         "title": "Chess Club Ranking System",
-        "description": "Simple CRUD website for administrators to manage chess club students. The focus point of this project was about real-world DEVOPS practices inclusive of team collaboration, testing and CI/CD. Diploma Assignment.",
+        "description": "A full-stack chess club management website developed as a diploma assignment to explore real-world DevOps practices. The application supports student registration, ranking management and CRUD operations, with a primary focus on team collaboration, automated testing, CI/CD pipelines, containerisation and Kubernetes deployment.",
+        "features": [
+            "CRUD operations for student records and chess ratings",
+            "Searchable and sortable rankings for Blitz, Rapid and Classical chess",
+            "Collaborative Git workflow with feature branches, pull requests and code reviews",
+            "Automated code quality checks using GitHub Actions, ESLint and Prettier",
+            "Unit and API testing using Jest and Supertest",
+            "Cross-browser end-to-end testing using Playwright",
+            "Test coverage reporting with configured coverage thresholds",
+            "Jenkins CI/CD pipeline for automated testing, building and deployment",
+            "Docker containerisation and Kubernetes deployment using Minikube and Helm",
+            "Automated build notifications, deployment verification and scheduled test runs"
+        ],
+        "takeaways": [
+            "Gained practical experience with Git branching strategies, pull requests and team collaboration",
+            "Implemented CI workflows using GitHub Actions and Jenkins",
+            "Developed automated unit, integration and end-to-end tests",
+            "Configured code quality checks and test coverage reporting",
+            "Containerised a Node.js application using Docker",
+            "Explored Kubernetes orchestration and Helm-based application deployment",
+            "Automated build, test and deployment stages through Jenkins pipelines",
+            "Gained experience with deployment verification, pipeline logging and troubleshooting",
+            "Applied DevOps principles to improve collaboration, code quality and deployment consistency"
+        ],
         "usage": [
             "HTML",
             "CSS",
-            "Javascript",
-            "Express JS"
+            "JavaScript",
+            "Express.js",
+            "Node.js",
+            "Git",
+            "GitHub Actions",
+            "Jenkins",
+            "Jest",
+            "Playwright",
+            "Docker",
+            "Kubernetes",
+            "Helm"
         ],
         "image": "chess.png",
-        "link": "https://github.com/yaboywf/DEVOPS-Project"
+        "link": "https://github.com/Troaxx/devops"
     },
     {
-        "title": "Attendance System",
-        "description": "Website that aims to simplify an attendance process. Includes features such as self marking, form submission, etc. This website also includes user and shared based encryption, where only either the administrator or the user can decrypt the data.",
+        "title": "AttendEase",
+        "description": "AttendEase is a full-stack attendance management application developed primarily to explore and implement data encryption. It experiments with AES-256 encryption, password-derived and application-managed keys, and encrypted database storage to protect sensitive user information, documents and attendance records. The application also supports attendance verification, form submissions and administrative management.",
+        "features": [
+            "AES-256-CBC encryption for sensitive data and binary files",
+            "Password-derived encryption keys using PBKDF2 with SHA-256",
+            "Application-managed encryption keys for shared administrative access",
+            "Random initialisation vectors for encrypted records",
+            "Encrypted storage of user images, attendance records and submitted documents",
+            "Password hashing using bcrypt and session-based authentication",
+            "Attendance verification using IP address, time, location and facial recognition",
+            "Student and lecturer interfaces with attendance and MC/LOA management",
+            "Automated database backups and email notifications"
+        ],
+        "takeaways": [
+            "Implemented symmetric encryption and decryption using Node.js Crypto",
+            "Explored password-derived keys and application-managed encryption keys",
+            "Learned how encryption keys, salts and initialisation vectors affect data protection",
+            "Implemented encryption and decryption for text, images and uploaded documents",
+            "Integrated encrypted data storage and retrieval with Firebird SQL",
+            "Explored the challenges of balancing user privacy with administrative data access",
+            "Gained practical experience with authentication, password hashing and session management",
+            "Identified encryption design considerations and security limitations through experimentation"
+        ],
         "usage": [
-            "React JS",
+            "React",
             "SCSS",
-            "Express JS",
+            "Express.js",
+            "Node.js Crypto",
+            "AES-256-CBC",
+            "PBKDF2",
+            "bcrypt",
             "Python",
             "Firebird SQL"
         ],
@@ -71,13 +199,37 @@
     },
     {
         "title": "TP VendPoint",
-        "description": "Website that allows administrators to manage vending machines. It includes multiple full sets of CRUD operations. Diploma Assignment.",
+        "description": "TP VendPoint is a full-stack web application designed to help administrators manage vending machines across Temasek Polytechnic. It provides a centralised platform for managing machines, tracking inventory, updating product information and automating low-stock notifications. Developed as a diploma assignment.",
+        "features": [
+            "Full CRUD operations for vending machines and inventory items",
+            "Management of machine locations, vendors, statuses and payment methods",
+            "Inventory tracking with editable stock quantities, prices and availability",
+            "Automated low-stock email notifications with configurable thresholds and schedules",
+            "Interactive vending machine location mapping using Leaflet and OpenStreetMap",
+            "Product image uploads and management",
+            "REST API endpoints for database operations",
+            "HTTP security headers and content security policies using Helmet"
+        ],
+        "takeaways": [
+            "Developed a full-stack web application using HTML, CSS, JavaScript and Express.js",
+            "Designed and queried relational databases using MySQL",
+            "Implemented REST APIs supporting CRUD operations",
+            "Integrated scheduled tasks using node-cron and email notifications using Nodemailer",
+            "Worked with SQL joins and relationships across multiple database tables",
+            "Implemented file uploads and image management using Multer",
+            "Integrated interactive maps with Leaflet and OpenStreetMap",
+            "Gained experience with backend validation, error handling and web security"
+        ],
         "usage": [
             "HTML",
             "CSS",
             "JavaScript",
-            "Express JS",
-            "MySQL"
+            "Express.js",
+            "MySQL",
+            "Node.js",
+            "Nodemailer",
+            "Leaflet",
+            "OpenStreetMap"
         ],
         "image": "vendpoint.webp",
         "link": "https://github.com/yaboywf/DBAV-Project",
@@ -85,10 +237,26 @@
     },
     {
         "title": "ReFresh Deals",
-        "description": "ReFresh Deals is a mobile app that allows shop owners to post and manage food within their store. Expiring food can be posted to buyers at a discouted price, encouraging them to buy and thereby reducing food waste. Diploma Assignment",
+        "description": "ReFresh Deals is a Flutter mobile application designed to reduce food waste by connecting shoppers with discounted products nearing expiry. It provides dedicated interfaces for buyers and shop owners, allowing businesses to manage inventory while helping consumers discover affordable deals. Developed as a diploma assignment.",
+        "features": [
+            "Role-based dashboards for buyers and shop owners",
+            "Product discovery with categories, recommendations and top deals",
+            "Inventory management for product details, quantities, prices and expiry dates",
+            "Inventory dashboard with expiry statistics and discount insights",
+            "Firebase Authentication supporting email, Google and GitHub sign-in",
+            "Product details with store information and recipe suggestions"
+        ],
+        "takeaways": [
+            "Developed cross-platform mobile interfaces using Flutter and Dart",
+            "Integrated Firebase Authentication and Cloud Firestore",
+            "Designed reusable widgets and role-based navigation",
+            "Applied asynchronous programming and state management",
+            "Explored how technology can support sustainable consumption"
+        ],
         "usage": [
             "Flutter",
-            "Dart"
+            "Dart",
+            "Firebase"
         ],
         "image": "refreshdeals.png",
         "link": "https://github.com/yaboywf/MBAP-Project",
@@ -97,12 +265,39 @@
     },
     {
         "title": "SMJL2 Programme Tracker",
-        "description": "This project delivers an integrated digital solution using Microsoft Power Apps, Power Automate, and Power BI to streamline data collection, processing, and reporting across the programme. The solution is designed to reduce manual data handling by Project Managers, improve data consistency and reliability, and provide clear, real-time insights to support programme monitoring and informed decision-making. End users interact solely through a user-friendly Power Apps interface, while Power Automate manages the background processing, validation, and automated workflows, and Power BI provides reporting and analytics capabilities. Together, these three tightly integrated components create a seamless end-to-end workflow, transforming user data inputs into reliable information and meaningful insights for executive reporting.",
+        "description": "An integrated enterprise digital solution developed during my internship at A*STAR's Advanced Remanufacturing and Technology Centre (ARTC) to streamline programme management and executive reporting. The solution integrates Microsoft Power Apps, Power Automate, Dataverse, SharePoint and Power BI to automate data collection, validation, processing and reporting. It aims to reduce administrative workload for Project Managers, improve data reliability and support informed decision-making through centralised reporting and analytics.",
+        "features": [
+            "Centralised programme and project management interface using Power Apps",
+            "Automated data processing and business workflows using Power Automate",
+            "Data validation to improve consistency, accuracy and reliability",
+            "Structured enterprise data management using Microsoft Dataverse",
+            "Integration with SharePoint for information and document management",
+            "Interactive Power BI dashboards for programme monitoring and executive reporting",
+            "End-to-end integration across Microsoft Power Platform services",
+            "AI-integrated reporting and automation capabilities",
+            "Refactored application logic and workflows for improved scalability and maintainability",
+            "Technical documentation and knowledge transfer to support long-term system maintenance"
+        ],
+        "takeaways": [
+            "Developed enterprise applications using Microsoft Power Platform",
+            "Adapted traditional programming knowledge to low-code development environments",
+            "Designed integrated data collection, processing and reporting workflows",
+            "Automated repetitive administrative tasks and business processes",
+            "Applied data modelling, validation and analytics in an enterprise environment",
+            "Translated complex business requirements into practical technical solutions",
+            "Collaborated with Project Managers and stakeholders to refine requirements",
+            "Refactored existing solutions to improve performance, scalability and maintainability",
+            "Gained experience with programme governance and executive reporting",
+            "Learned to balance technical optimisation with business value and development efficiency",
+            "Developed technical documentation and conducted system handover for long-term operational sustainability"
+        ],
         "usage": [
             "Power Apps",
             "Power Automate",
             "Power BI",
-            "Dataverse"
+            "Dataverse",
+            "SharePoint",
+            "Power Fx"
         ],
         "image": "smjl2.jpg",
         "rows": "span 2",
@@ -113,6 +308,8 @@
         "description": "",
         "usage": [],
         "image": "",
+        "features": [],
+        "takeaways": [],
         "columns": "span 2"
     }
 ]

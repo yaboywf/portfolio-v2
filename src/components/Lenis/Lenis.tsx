@@ -4,17 +4,29 @@ import Lenis from "lenis";
 
 export default function SmoothScroll() {
     useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            smoothWheel: true,
-            autoRaf: true,
-        });
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let lenis: Lenis | null = null;
 
-        setLenis(lenis);
+        const update = () => {
+            lenis?.destroy();
+            lenis = media.matches
+                ? null
+                : new Lenis({
+                      duration: 1.2,
+                      smoothWheel: true,
+                      autoRaf: true,
+                  });
+
+            setLenis(lenis);
+        };
+
+        update();
+        media.addEventListener("change", update);
 
         return () => {
+            media.removeEventListener("change", update);
+            lenis?.destroy();
             setLenis(null);
-            lenis.destroy();
         };
     }, []);
 

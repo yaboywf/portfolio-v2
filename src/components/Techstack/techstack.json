@@ -58,7 +58,7 @@
         },
         {
             "name": "PostgreSQL",
-            "icon": "devicon:postgresql"
+            "icon": "devicon:postgres1ql"
         },
         {
             "name": "MongoDB",

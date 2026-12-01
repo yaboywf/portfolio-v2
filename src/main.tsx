@@ -6,15 +6,19 @@ import Intro from "./components/Introduction/Intro";
 import SmoothScroll from "./components/Lenis/Lenis";
 import Project from "./components/Project/Project";
 import Techstack from "./components/Techstack/Techstack";
+import ThemeToggle from "./components/Theme/ThemeToggle";
+import styles from "./global.stylex";
 import "./general.css";
 import "./icons.min.css";
+import "@stylexjs/stylex";
 
 function App() {
     return (
         <>
-            <div className="background"></div>
+            <div sx={styles.background} />
             <SmoothScroll />
-            <main>
+            <ThemeToggle />
+            <main sx={styles.main}>
                 <Intro />
                 <Techstack />
                 <Certificate />
