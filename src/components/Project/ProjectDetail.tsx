@@ -33,23 +33,23 @@ const ProjectDetail = ({ selected, setSelected }: Props) => {
         };
     }, []);
 
-    const handleClose = () => {
+    const handleClose = async () => {
         const element = ref.current;
         if (!element || !open) return;
 
-        const onTransitionEnd = (event: TransitionEvent) => {
-            if (event.target !== element || event.propertyName !== "width") {
-                return;
-            }
-
-            element.removeEventListener("transitionend", onTransitionEnd);
-
-            setSelected(null);
-        };
-
-        element.addEventListener("transitionend", onTransitionEnd);
-
         setOpen(false);
+
+        await new Promise<void>((resolve) => {
+            requestAnimationFrame(() => resolve());
+        });
+
+        const animations = element
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition && ["top", "left", "width", "height", "translate"].includes(animation.transitionProperty));
+
+        await Promise.allSettled(animations.map((animation) => animation.finished));
+
+        setSelected(null);
     };
 
     return (
@@ -79,7 +79,9 @@ const ProjectDetail = ({ selected, setSelected }: Props) => {
                     <p sx={styles.detailSectionTitle}>Features</p>
                     <ul sx={styles.detailSectionList}>
                         {selected.project.features.map((feature) => (
-                            <li key={`${selected.project.title}-${feature}`} sx={styles.detailSectionItem}>{feature}</li>
+                            <li key={`${selected.project.title}-${feature}`} sx={styles.detailSectionItem}>
+                                {feature}
+                            </li>
                         ))}
                     </ul>
                 </div>
@@ -88,7 +90,9 @@ const ProjectDetail = ({ selected, setSelected }: Props) => {
                     <p sx={styles.detailSectionTitle}>Key Takeaways</p>
                     <ul sx={styles.detailSectionList}>
                         {selected.project.takeaways.map((takeaway) => (
-                            <li key={`${selected.project.title}-${takeaway}`} sx={styles.detailSectionItem}>{takeaway}</li>
+                            <li key={`${selected.project.title}-${takeaway}`} sx={styles.detailSectionItem}>
+                                {takeaway}
+                            </li>
                         ))}
                     </ul>
                 </div>
