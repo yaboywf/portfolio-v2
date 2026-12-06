@@ -29,5 +29,4 @@ minimumReleaseAgeExclude:
   - '@vitest/*'
 patchedDependencies:
   '@stylexjs/stylex': patches/@stylexjs__stylex.patch
-  lenis: patches/lenis.patch
   sharp@0.35.5: patches/sharp@0.35.5.patch

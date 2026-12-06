@@ -6,7 +6,7 @@ export default create({
         position: "fixed",
         top: 16,
         right: 16,
-        zIndex: 2,
+        zIndex: 5,
         display: "flex",
         gap: 8,
         borderWidth: 0,
