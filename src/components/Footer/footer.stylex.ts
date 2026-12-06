@@ -1,5 +1,5 @@
+import { colors, breakpoints } from "@/theme.stylex";
 import { create } from "@stylexjs/stylex";
-import { colors, breakpoints } from "../../theme.stylex";
 
 export default create({
     footer: {

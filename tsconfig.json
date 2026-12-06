@@ -5,7 +5,8 @@
         "module": "esnext",
         "lib": [
             "ES2023",
-            "DOM"
+            "DOM",
+            "DOM.Iterable"
         ],
         "types": [
             "vite-plus/client",
@@ -14,22 +15,20 @@
         "allowArbitraryExtensions": true,
         "skipLibCheck": true,
         "paths": {
-            "react": [
-                "./node_modules/preact/compat/"
-            ],
-            "react-dom": [
-                "./node_modules/preact/compat/"
-            ]
+            "@/*": ["./src/*"]
         },
+
         /* Bundler mode */
         "moduleResolution": "bundler",
         "allowImportingTsExtensions": true,
         "verbatimModuleSyntax": true,
         "moduleDetection": "force",
         "noEmit": true,
-        "jsx": "react-jsx",
-        "jsxImportSource": "preact",
+        "jsx": "preserve",
+        "jsxImportSource": "@solidjs/web",
+
         /* Linting */
+        "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "erasableSyntaxOnly": true,

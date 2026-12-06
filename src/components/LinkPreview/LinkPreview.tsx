@@ -1,5 +1,4 @@
 import styles from "./linkPreview.stylex";
-import "@stylexjs/stylex";
 
 type Props = {
     jxl: string;
@@ -9,21 +8,16 @@ type Props = {
     anchorName: string;
 };
 
-const LinkPreview = ({ jxl, webp, title, link, anchorName }: Props) => (
-    <div sx={styles.container} style={{ positionAnchor: anchorName }}>
-        <picture sx={styles.picture}>
-            <source srcSet={jxl} type="image/jxl" />
-            <img
-                sx={styles.image}
-                src={webp}
-                alt={title}
-                loading="lazy"
-                decoding="async"
-            />
-        </picture>
-        <p sx={[styles.title, styles.truncate]}>{title}</p>
-        <p sx={[styles.description, styles.truncate]}>{link}</p>
-    </div>
-);
+export default function LinkPreview(props: Props) {
+    return (
+        <div sx={styles.container} style={{ "position-anchor": props.anchorName }}>
+            <picture sx={styles.picture}>
+                <source srcset={props.jxl} type="image/jxl" />
+                <img sx={styles.image} src={props.webp} alt={props.title} loading="lazy" decoding="async" />
+            </picture>
 
-export default LinkPreview;
+            <p sx={[styles.title, styles.truncate]} textContent={props.title} />
+            <p sx={[styles.description, styles.truncate]} textContent={props.link} />
+        </div>
+    );
+}

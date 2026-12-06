@@ -1,4 +1,4 @@
-import { hydrate, prerender as ssr } from "preact-iso";
+import { hydrate, render, renderToString, generateHydrationScript } from "@solidjs/web";
 import Certificate from "./components/Certificate/Certificate";
 import Experience from "./components/Experience/Experience";
 import Footer from "./components/Footer/Footer";
@@ -10,7 +10,6 @@ import ThemeToggle from "./components/Theme/ThemeToggle";
 import styles from "./global.stylex";
 import "./general.css";
 import "./icons.min.css";
-import "@stylexjs/stylex";
 
 function App() {
     return (
@@ -31,15 +30,22 @@ function App() {
 }
 
 if (typeof window !== "undefined") {
-    hydrate(<App />, document.body);
+    const root = document.getElementById("app");
+
+    if (!root) {
+        throw new Error("Missing application root");
+    }
+
+    if (root.hasChildNodes()) {
+        hydrate(() => <App />, root);
+    } else {
+        render(() => <App />, root);
+    }
 }
 
-export async function prerender() {
-    const result = await ssr(<App />);
-
+export function prerender() {
     return {
-        ...result,
-        html: result.html.replace(/file:\/\/\/[^"'\s,]+\/headless-prerender\/([^"'\s,]+)/g, "/$1"),
-        links: new Set([...(result.links ?? [])].filter((link) => !/\.(pdf|webp|png|jpg|svg|ico)(?:[?#]|$)/i.test(link))),
+        html: renderToString(() => <App />),
+        hydrationScript: generateHydrationScript(),
     };
 }

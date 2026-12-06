@@ -1,4 +1,4 @@
-import { colors, supports, preferences, breakpoints } from "../../theme.stylex";
+import { colors, supports, preferences, breakpoints } from "@/theme.stylex";
 import { create } from "@stylexjs/stylex";
 
 const MOBILE = breakpoints.tablet;

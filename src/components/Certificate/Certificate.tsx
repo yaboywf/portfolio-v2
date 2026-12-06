@@ -1,9 +1,8 @@
-import { Icon } from "@yaboywf/font-subsetter/react/stylex";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { Icon } from "@yaboywf/font-subsetter/solid/stylex";
+import { createSignal, onSettled, Show } from "solid-js";
 import LinkPreview from "../LinkPreview/LinkPreview";
 import Certificates from "./certificate.json";
 import styles from "./certificate.stylex";
-import "@stylexjs/stylex";
 
 const jxlImages = import.meta.glob("../../assets/certs/*.webp", {
     eager: true,
@@ -39,14 +38,14 @@ type HoveredLink = {
 };
 
 export default function Certificate() {
-    const [hoveredLink, setHoveredLink] = useState<HoveredLink | null>(null);
-    const [collapsed, setCollapsed] = useState<boolean>(true);
-    const [animated, setAnimated] = useState(false);
-    const ref = useRef<HTMLDivElement | null>(null);
+    const [hoveredLink, setHoveredLink] = createSignal<HoveredLink | null>(null);
+    const [collapsed, setCollapsed] = createSignal(true);
+    const [animated, setAnimated] = createSignal(false);
 
-    useEffect(() => {
-        const element = ref.current;
-        if (!element) return;
+    let ref: HTMLDivElement | null = null;
+
+    onSettled(() => {
+        if (!ref) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -60,9 +59,10 @@ export default function Certificate() {
             },
         );
 
-        observer.observe(element);
+        observer.observe(ref);
+
         return () => observer.disconnect();
-    }, []);
+    });
 
     const showPreview = (event: MouseEvent | FocusEvent) => {
         const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[data-index]");
@@ -70,9 +70,12 @@ export default function Certificate() {
         if (!anchor || anchor.contains(event.relatedTarget as Node)) return;
 
         const index = Number(anchor.dataset.index);
+        const certificate = Certificates.at(index);
+
+        if (!certificate) return;
 
         setHoveredLink({
-            certificate: Certificates.at(index)!,
+            certificate,
             anchorName: `--certificate-${index}`,
         });
     };
@@ -91,8 +94,10 @@ export default function Certificate() {
             <h2 sx={styles.title}>Certificates</h2>
 
             <div
-                ref={ref}
-                sx={[styles.list, !collapsed && styles.expanded]}
+                ref={(element) => {
+                    ref = element;
+                }}
+                sx={[styles.list, !collapsed() && styles.expanded]}
                 // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
                 onMouseOver={showPreview}
                 // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
@@ -101,21 +106,24 @@ export default function Certificate() {
                 onFocusOut={hidePreview}
             >
                 {Certificates.map((cert, index) => (
-                    <div key={index} sx={[styles.item, animated && styles.animate]} style={{ transitionDelay: `${index * 0.1}s` }}>
+                    <div sx={[styles.item, animated() && styles.animate]} style={{ "transition-delay": `${index * 0.1}s` }}>
                         <picture sx={styles.picture}>
-                            <source srcSet={getImage(jxlImages, cert.image)} type="image/jxl" />
+                            <source srcset={getImage(jxlImages, cert.image)} type="image/jxl" />
+
                             <img sx={styles.image} src={getImage(webpImages, cert.image)} alt={cert.title} width={50} height={50} loading="lazy" decoding="async" />
                         </picture>
 
-                        <h3 sx={styles.certificateTitle}>{cert.title}</h3>
-                        <p sx={styles.issuer}>{cert.issuer}</p>
+                        {/* oxlint-disable-next-line jsx-a11y/heading-has-content */}
+                        <h3 sx={styles.certificateTitle} textContent={cert.title} />
+                        <p sx={styles.issuer} textContent={cert.issuer} />
+
                         <a
                             sx={styles.link}
                             href={cert.link}
                             data-index={index}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ anchorName: `--certificate-${index}` }}
+                            style={{ "anchor-name": `--certificate-${index}` }}
                             aria-label={`View ${cert.title} certificate`}
                         >
                             <Icon style="regular" icon="arrow-up-right-from-square" />
@@ -124,20 +132,26 @@ export default function Certificate() {
                 ))}
             </div>
 
-            <button sx={styles.button} onClick={() => setCollapsed((prev) => !prev)}>
-                Show {collapsed ? "More" : "Less"}
-            </button>
+            <button
+                type="button"
+                sx={styles.button}
+                aria-expanded={collapsed() ? "false" : "true"}
+                aria-label={collapsed() ? "Show More Certificates" : "Show Less Certificates"}
+                onClick={() => setCollapsed((prev) => !prev)}
+                textContent={collapsed() ? "Show More" : "Show Less"}
+            />
 
-            {hoveredLink && (
-                <LinkPreview
-                    key={hoveredLink.anchorName}
-                    jxl={getPreview(previewJxl, hoveredLink.certificate.preview)}
-                    webp={getPreview(previewWebp, hoveredLink.certificate.preview)}
-                    title={hoveredLink.certificate.title}
-                    link={hoveredLink.certificate.link}
-                    anchorName={hoveredLink.anchorName}
-                />
-            )}
+            <Show when={hoveredLink()} keyed>
+                {(hovered) => (
+                    <LinkPreview
+                        jxl={getPreview(previewJxl, hovered.certificate.preview)}
+                        webp={getPreview(previewWebp, hovered.certificate.preview)}
+                        title={hovered.certificate.title}
+                        link={hovered.certificate.link}
+                        anchorName={hovered.anchorName}
+                    />
+                )}
+            </Show>
         </div>
     );
 }

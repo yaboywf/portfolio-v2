@@ -1,4 +1,4 @@
-import { colors, preferences, supports } from "../../theme.stylex";
+import { colors, preferences, supports } from "@/theme.stylex";
 import { create } from "@stylexjs/stylex";
 
 export default create({

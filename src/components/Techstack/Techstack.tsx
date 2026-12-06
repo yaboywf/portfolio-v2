@@ -1,13 +1,12 @@
-import { utilities } from "../../theme.stylex";
-import { Icon } from "@iconify-icon/react";
-import { Icon as CustomIcon } from "@yaboywf/font-subsetter/react/stylex";
-import { useRef, useEffect, useState } from "preact/hooks";
-import type { ComponentProps } from "preact";
+import { utilities } from "@/theme.stylex";
+import { Icon as CustomIcon } from "@yaboywf/font-subsetter/solid/stylex";
+import { createSignal, onSettled } from "solid-js";
+import type { ComponentProps } from "solid-js";
 import data from "./techstack.json";
 import styles from "./techstack.stylex";
-import "@stylexjs/stylex";
 
 type Category = keyof typeof data;
+
 type Item = {
     name: string;
     icon: string;
@@ -24,12 +23,11 @@ const icons = {
 } as const satisfies Record<Category, ComponentProps<typeof CustomIcon>["icon"]>;
 
 export default function Techstack() {
-    const gridRef = useRef<HTMLDivElement>(null);
-    const [showIcons, setShowIcons] = useState(false);
+    let gridRef: HTMLDivElement | null = null;
+    const [showIcons, setShowIcons] = createSignal(false);
 
-    useEffect(() => {
-        const element = gridRef.current;
-        if (!element) return;
+    onSettled(() => {
+        if (!gridRef) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -43,18 +41,24 @@ export default function Techstack() {
             },
         );
 
-        observer.observe(element);
+        observer.observe(gridRef);
+
         return () => observer.disconnect();
-    }, []);
+    });
 
     return (
         <div sx={styles.container}>
             <CustomIcon style="regular" icon="terminal" sx={styles.icon} />
             <h2 sx={styles.title}>Tech Stack</h2>
 
-            <div sx={[utilities.grid(350), styles.grid]} ref={gridRef}>
+            <div
+                sx={[utilities.grid(350), styles.grid]}
+                ref={(element) => {
+                    gridRef = element;
+                }}
+            >
                 {Object.entries(data).map(([key, value], i) => (
-                    <div sx={[styles.group, showIcons && styles.animate]} key={key} style={{ transitionDelay: `${i * 200}ms` }}>
+                    <div sx={[styles.group, showIcons() && styles.animate]} style={{ "transition-delay": `${i * 200}ms` }}>
                         <div sx={[styles.header, styles.truncate]}>
                             <CustomIcon style="regular" icon={icons[key as Category]} />
                             <h3>{key}</h3>
@@ -62,15 +66,12 @@ export default function Techstack() {
 
                         <div sx={[utilities.grid(150), styles.items]}>
                             {value.map((item: Item) => (
-                                <div sx={styles.item} key={item.name}>
-                                    {item.custom ? (
-                                        <img src={`/techstack/${item.icon}.svg`} width="25" height="25" loading="lazy" alt={item.name} />
-                                    ) : showIcons ? (
-                                        <Icon icon={item.icon} width="24" height="24" noobserver />
-                                    ) : (
-                                        <span sx={styles.iconPlaceholder} aria-hidden="true" />
-                                    )}
-                                    <span sx={styles.truncate}>{item.name}</span>
+                                <div sx={styles.item}>
+                                    <svg width={24} height={24} aria-hidden="true">
+                                        <use href={showIcons() ? `/techstack.svg#${item.custom ? `local-${item.icon}` : item.icon.replace(":", "-")}` : undefined} />
+                                    </svg>
+
+                                    <span sx={styles.truncate} textContent={item.name} />
                                 </div>
                             ))}
                         </div>

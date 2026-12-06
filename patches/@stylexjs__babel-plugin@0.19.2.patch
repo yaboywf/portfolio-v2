@@ -1,0 +1,13 @@
+diff --git a/lib/index.js b/lib/index.js
+index d4f95313c472c8be7e5027540619fc9bac0717da..2676510ff520cfd3f9e3dc94089ea881be04e784 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -9678,7 +9678,7 @@ function styleXTransform() {
+             continue;
+           }
+           const stylexLocalName = getStylexRuntimeBinding(path, state);
+-          attr.replaceWith(t__namespace.jsxSpreadAttribute(t__namespace.callExpression(t__namespace.memberExpression(t__namespace.identifier(stylexLocalName), t__namespace.identifier('props')), [value.node])));
++          attr.replaceWith(t__namespace.jsxSpreadAttribute(t__namespace.callExpression(t__namespace.memberExpression(t__namespace.identifier(stylexLocalName), t__namespace.identifier('attrs')), [value.node])));
+           break;
+         }
+       },

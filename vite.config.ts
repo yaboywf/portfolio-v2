@@ -4,10 +4,11 @@ import { imagetools } from "vite-imagetools";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import type {} from "@yaboywf/font-subsetter/vite";
-import preact from "@preact/preset-vite";
+import solid from "@solidjs/vite-plugin";
 import stylex from "@stylexjs/unplugin";
+import path from "node:path";
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
     fmt: {
         printWidth: 180,
         tabWidth: 4,
@@ -23,7 +24,7 @@ export default defineConfig(({ mode }) => ({
     },
 
     lint: {
-        plugins: ["oxc", "typescript", "unicorn", "jsx-a11y", "react"],
+        plugins: ["oxc", "typescript", "unicorn", "jsx-a11y"],
         jsPlugins: [
             "eslint-plugin-security",
             "eslint-plugin-no-unsanitized",
@@ -95,13 +96,18 @@ export default defineConfig(({ mode }) => ({
             lightningcssOptions: {
                 exclude: Features.LightDark,
             },
+            importSources: ["@stylexjs/stylex"],
+            aliases: {
+                "@/*": [path.join(import.meta.dirname, "src", "*")],
+            },
+            unstable_moduleResolution: {
+                type: "commonJS",
+                rootDir: import.meta.dirname,
+            },
         }),
 
-        preact({
-            prerender: {
-                enabled: true,
-                renderTarget: "body",
-            },
+        solid({
+            ssr: true,
         }),
 
         imagetools(),
@@ -114,12 +120,14 @@ export default defineConfig(({ mode }) => ({
         }),
 
         VitePWA({
+            disable: isSsrBuild,
             injectRegister: false,
             registerType: "autoUpdate",
+            strategies: "generateSW",
             workbox: {
                 navigateFallback: null,
                 globPatterns: ["**/*.{js,css,html,ico,png,jpg,jpeg,jxl,svg,webp,woff,woff2,ttf}"],
-                globIgnores: ["**/webfonts/solid.ttf", "**/webfonts/regular.ttf", "**/webfonts/brands.ttf", "stats.html"],
+                globIgnores: ["**/webfonts/solid.ttf", "**/webfonts/regular.ttf", "**/webfonts/brands.ttf", "stats.html", "techstack/**/*.svg", "stats.html"],
                 cleanupOutdatedCaches: true,
                 clientsClaim: true,
                 skipWaiting: true,
@@ -154,5 +162,17 @@ export default defineConfig(({ mode }) => ({
         fonts: ["brands", "regular"],
 
         include: ["regular:fa-code", "regular:fa-server", "regular:fa-database", "regular:fa-mobile", "regular:fa-gamepad", "regular:fa-infinity"],
+    },
+
+    resolve: {
+        tsconfigPaths: true,
+    },
+
+    build: {
+        emitAssets: true,
+    },
+
+    ssr: {
+        noExternal: ["@yaboywf/font-subsetter"],
     },
 }));

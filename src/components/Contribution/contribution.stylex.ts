@@ -1,4 +1,4 @@
-import { colors, supports } from "../../theme.stylex";
+import { colors, supports } from "@/theme.stylex";
 import { create } from "@stylexjs/stylex";
 
 export default create({
@@ -24,12 +24,33 @@ export default create({
     calendar: {
         minWidth: 0,
         display: "flex",
-        justifyContent: "center",
+        overflow: "auto",
         scrollbarColor: `${colors.surfaceLight} transparent`,
+    },
+
+    graph: {
+        display: "block",
+        flexShrink: 0,
+        marginInline: "auto",
     },
 
     title: {
         fontSize: 16,
         fontWeight: "bold",
+    },
+
+    footer: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 8,
+        fontSize: 14,
+    },
+
+    legend: {
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
     },
 });

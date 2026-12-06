@@ -1,24 +1,23 @@
-import { Icon } from "@yaboywf/font-subsetter/react/stylex";
-import pfpJxlSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=jxl&as=srcset";
-import pfpWebp from "../../assets/pfp.png?w=800&format=webp";
-import pfpWebpSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=webp&as=srcset";
+import { Icon } from "@yaboywf/font-subsetter/solid/stylex";
 import styles from "./intro.stylex";
-import "@stylexjs/stylex";
+import pfpJxlSrcSet from "@/assets/pfp.png?w=400;600;800;1041&format=jxl&as=srcset";
+import pfpWebp from "@/assets/pfp.png?w=800&format=webp";
+import pfpWebpSrcSet from "@/assets/pfp.png?w=400;600;800;1041&format=webp&as=srcset";
 
-const Intro = () => {
+export default function Intro() {
     return (
         <div sx={styles.container}>
             <picture sx={styles.picture}>
-                <source type="image/jxl" srcSet={pfpJxlSrcSet} sizes="(max-width: 600px) 90vw, 794px" />
+                <source type="image/jxl" srcset={pfpJxlSrcSet} sizes="(max-width: 600px) 90vw, 794px" />
                 <img
                     sx={styles.pfp}
                     src={pfpWebp}
-                    srcSet={pfpWebpSrcSet}
+                    srcset={pfpWebpSrcSet}
                     sizes="(max-width: 600px) 90vw, 794px"
                     alt="Portrait of Dylan Yeo"
                     width={1041}
                     height={1511}
-                    fetchPriority="high"
+                    fetchpriority="high"
                     loading="eager"
                     decoding="async"
                 />
@@ -64,6 +63,4 @@ const Intro = () => {
             </div>
         </div>
     );
-};
-
-export default Intro;
+}

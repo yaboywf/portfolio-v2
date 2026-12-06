@@ -1,4 +1,4 @@
-import { colors, supports } from "../../theme.stylex";
+import { colors, supports } from "@/theme.stylex";
 import { create, keyframes } from "@stylexjs/stylex";
 
 const fadeInDown = keyframes({

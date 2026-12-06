@@ -1,23 +1,22 @@
-import { Icon } from "@yaboywf/font-subsetter/react/stylex";
-import { useEffect, useState } from "preact/hooks";
+import { Icon } from "@yaboywf/font-subsetter/solid/stylex";
+import { createSignal, onSettled } from "solid-js";
 import styles from "./themeToggle.stylex";
-import "@stylexjs/stylex";
 
 type Theme = "system" | "light" | "dark";
 
 export default function ThemeToggle() {
-    const [theme, setTheme] = useState<Theme>("system");
+    const [theme, setTheme] = createSignal<Theme>("system");
 
-    useEffect(() => {
+    onSettled(() => {
         const saved = document.documentElement.dataset.theme;
 
         if (saved === "light" || saved === "dark") {
             setTheme(saved);
         }
-    }, []);
+    });
 
     const selectTheme = (value: Theme) => {
-        if (value === theme) return;
+        if (value === theme()) return;
 
         const update = () => {
             setTheme(value);
@@ -44,9 +43,9 @@ export default function ThemeToggle() {
         <fieldset sx={styles.container} aria-label="Colour theme">
             <button
                 type="button"
-                sx={[styles.button, theme === "system" && styles.selected]}
+                sx={[styles.button, theme() === "system" && styles.selected]}
                 aria-label="System theme"
-                aria-pressed={theme === "system"}
+                aria-pressed={theme() === "system" ? "true" : "false"}
                 onClick={() => selectTheme("system")}
             >
                 <Icon style="regular" icon="desktop" />
@@ -54,9 +53,9 @@ export default function ThemeToggle() {
 
             <button
                 type="button"
-                sx={[styles.button, theme === "light" && styles.selected]}
+                sx={[styles.button, theme() === "light" && styles.selected]}
                 aria-label="Light theme"
-                aria-pressed={theme === "light"}
+                aria-pressed={theme() === "light" ? "true" : "false"}
                 onClick={() => selectTheme("light")}
             >
                 <Icon style="regular" icon="sun" />
@@ -64,9 +63,9 @@ export default function ThemeToggle() {
 
             <button
                 type="button"
-                sx={[styles.button, theme === "dark" && styles.selected]}
+                sx={[styles.button, theme() === "dark" && styles.selected]}
                 aria-label="Dark theme"
-                aria-pressed={theme === "dark"}
+                aria-pressed={theme() === "dark" ? "true" : "false"}
                 onClick={() => selectTheme("dark")}
             >
                 <Icon style="regular" icon="moon" />

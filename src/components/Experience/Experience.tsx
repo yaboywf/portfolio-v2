@@ -1,12 +1,11 @@
-import { Icon } from "@yaboywf/font-subsetter/react/stylex";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { Icon } from "@yaboywf/font-subsetter/solid/stylex";
+import { createSignal, onSettled } from "solid-js";
 import styles from "./experience.stylex";
 import Typewriter from "./TypeWriter";
-import "@stylexjs/stylex";
 
 const text = `
 [ WORK EXPERIENCE ]
-[ ROLE ]                            [ Company ]                                             [ PERIOD ]   
+[ ROLE ]                            [ Company ]                                             [ PERIOD ]
 - Temporary Warehouse Assistant     Singapore Post Ltd.                                     Part-Time
 - Temporary Phone Handler           Mercantile Pacific Asia Pte. Ltd.                       Part-Time
 - Assistant Manager                 Advanced Remanufacturing and Technology Centre (ARTC)   Internship
@@ -15,13 +14,13 @@ const text = `
 END OF FILE
     `;
 
-const Experience = () => {
-    const sectionRef = useRef<HTMLDivElement | null>(null);
-    const [shouldType, setShouldType] = useState(false);
+export default function Experience() {
+    let sectionRef: HTMLDivElement | null = null;
 
-    useEffect(() => {
-        const element = sectionRef.current;
-        if (!element) return;
+    const [shouldType, setShouldType] = createSignal(false);
+
+    onSettled(() => {
+        if (!sectionRef) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -35,12 +34,18 @@ const Experience = () => {
             },
         );
 
-        observer.observe(element);
+        observer.observe(sectionRef);
+
         return () => observer.disconnect();
-    }, []);
+    });
 
     return (
-        <div ref={sectionRef} sx={styles.container}>
+        <div
+            ref={(element) => {
+                sectionRef = element;
+            }}
+            sx={styles.container}
+        >
             <Icon style="regular" icon="briefcase" sx={styles.icon} />
             <h2 sx={styles.title}>Work Experience</h2>
 
@@ -54,11 +59,10 @@ const Experience = () => {
 
                 <div sx={styles.terminalBody}>
                     <p>$ cat experience.txt</p>
-                    {shouldType && <Typewriter text={text} />}
+
+                    <Typewriter text={text} active={shouldType()} />
                 </div>
             </div>
         </div>
     );
-};
-
-export default Experience;
+}

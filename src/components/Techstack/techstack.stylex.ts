@@ -1,4 +1,4 @@
-import { colors, breakpoints, supports } from "../../theme.stylex";
+import { colors, breakpoints, supports } from "@/theme.stylex";
 import { create } from "@stylexjs/stylex";
 
 export default create({
@@ -28,7 +28,7 @@ export default create({
         },
         textAlign: "center",
         marginBottom: 16,
-        color: colors.text
+        color: colors.text,
     },
 
     grid: {

@@ -30,3 +30,5 @@ minimumReleaseAgeExclude:
 patchedDependencies:
   '@stylexjs/stylex': patches/@stylexjs__stylex.patch
   sharp@0.35.5: patches/sharp@0.35.5.patch
+  "@stylexjs/babel-plugin@0.19.2": patches/@stylexjs__babel-plugin@0.19.2.patch
+  "@stylexjs/unplugin@0.19.2": patches/@stylexjs__unplugin@0.19.2.patch

@@ -1,9 +1,9 @@
 import { setLenis } from "./smooth-scroll";
-import { useEffect } from "preact/hooks";
+import { onSettled } from "solid-js";
 import Lenis from "lenis";
 
 export default function SmoothScroll() {
-    useEffect(() => {
+    onSettled(() => {
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
         let lenis: Lenis | null = null;
 
@@ -28,7 +28,7 @@ export default function SmoothScroll() {
             lenis?.destroy();
             setLenis(null);
         };
-    }, []);
+    });
 
     return null;
 }

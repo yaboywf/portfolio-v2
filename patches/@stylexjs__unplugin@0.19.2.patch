@@ -1,0 +1,50 @@
+diff --git a/lib/core.js b/lib/core.js
+index ad0e42e4f85511e68f68354d6c7ce8a243551c13..4ca95b9343248ac796bff9cac5a3010bacf94795 100644
+--- a/lib/core.js
++++ b/lib/core.js
+@@ -278,9 +278,17 @@ const unpluginFactory = (userOptions = {}, metaOptions) => {
+     return re.test(code);
+   }
+   function shouldHandle(code) {
+-    if (!code) return false;
+-    return gateImportSources.some(src => containsStylexImport(code, src));
+-  }
++  if (!code) return false;
++
++  const sxPropName = stylexOptions.sxPropName ?? 'sx';
++
++  return gateImportSources.some(
++    src => containsStylexImport(code, src)
++  ) || (
++    sxPropName !== false &&
++    new RegExp(`\\s${escapeReg(sxPropName)}\\s*=`).test(code)
++  );
++}
+   function resetState() {
+     stylexRulesById.clear();
+     if (devPersistToDisk) {
+diff --git a/lib/es/core.mjs b/lib/es/core.mjs
+index 4c8e37685eff00434ef8d1b3d125aaf522dfe03d..212e7be06e33ab5b3e6f49fd467b11984b633cfb 100644
+--- a/lib/es/core.mjs
++++ b/lib/es/core.mjs
+@@ -269,9 +269,17 @@ export const unpluginFactory = (userOptions = {}, metaOptions) => {
+     return re.test(code);
+   }
+   function shouldHandle(code) {
+-    if (!code) return false;
+-    return gateImportSources.some(src => containsStylexImport(code, src));
+-  }
++  if (!code) return false;
++
++  const sxPropName = stylexOptions.sxPropName ?? 'sx';
++
++  return gateImportSources.some(
++    src => containsStylexImport(code, src)
++  ) || (
++    sxPropName !== false &&
++    new RegExp(`\\s${escapeReg(sxPropName)}\\s*=`).test(code)
++  );
++}
+   function resetState() {
+     stylexRulesById.clear();
+     if (devPersistToDisk) {
