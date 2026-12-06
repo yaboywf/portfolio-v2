@@ -20,7 +20,7 @@ jobs:
                   node-version: 24
 
             - name: Fetch contributions
-              run: node scripts/fetch-contributions.mjs
+              run: node scripts/fetchContributions.js
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   GITHUB_USERNAME: ${{ github.repository_owner }}
