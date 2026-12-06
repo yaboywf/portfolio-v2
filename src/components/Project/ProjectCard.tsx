@@ -1,5 +1,6 @@
 import type { ProjectType, SelectedProject } from "./Project";
-import styles from "./project.module.css";
+import styles from "./project.stylex";
+import "@stylexjs/stylex";
 
 const jxlImages = import.meta.glob("../../assets/projects/*.{jpg,jpeg,png,webp}", {
     eager: true,
@@ -30,23 +31,18 @@ type Props = {
 const ProjectCard = ({ gridColumn, gridRow, project, anchorName, selected, index }: Props) => {
     return (
         <button
-            style={{
-                anchorName,
-                ...(gridColumn && { "grid-column": gridColumn }),
-                ...(gridRow && { "grid-row": gridRow }),
-                opacity: selected?.project.title === project.title ? "0" : "1",
-            }}
+            sx={[styles.card, styles.placement(gridColumn ?? "auto", gridRow ?? "auto"), styles.anchor(anchorName), selected?.project.title === project.title && styles.hidden]}
+            type="button"
             data-project-index={index}
-            class={styles.project_card}
         >
             {project.image && (
-                <picture>
+                <picture sx={styles.cardPicture}>
                     <source srcSet={getProjectImage(project.image, "jxl")} type="image/jxl" />
-                    <img className={styles.project_image_mobile} src={getProjectImage(project.image, "webp")} alt={project.title} loading="lazy" decoding="async" />
+                    <img sx={styles.cardImage} src={getProjectImage(project.image, "webp")} alt={project.title} loading="lazy" decoding="async" />
                 </picture>
             )}
 
-            <p>{project.title}</p>
+            <p sx={styles.cardTitle}>{project.title}</p>
         </button>
     );
 };

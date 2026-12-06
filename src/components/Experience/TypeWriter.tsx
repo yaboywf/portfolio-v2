@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "preact/hooks";
-import styles from "./experience.module.css";
+import styles from "./experience.stylex";
+import "@stylexjs/stylex";
 
 type TypewriterProps = {
     text: string;
@@ -13,26 +14,46 @@ export default function Typewriter({ text, speed = 20 }: TypewriterProps) {
         const element = ref.current;
         if (!element) return;
 
-        let index = 0;
-        element.textContent = "";
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let interval: number | undefined;
 
-        if (!text.length) return;
+        const update = () => {
+            clearInterval(interval);
 
-        const interval = window.setInterval(() => {
-            element.textContent = text.slice(0, ++index);
-
-            if (index >= text.length) {
-                clearInterval(interval);
+            if (media.matches) {
+                element.textContent = text;
+                return;
             }
-        }, speed);
 
-        return () => clearInterval(interval);
+            let index = 0;
+            element.textContent = "";
+
+            if (!text.length) return;
+
+            interval = window.setInterval(() => {
+                element.textContent = text.slice(0, ++index);
+
+                if (index >= text.length) {
+                    clearInterval(interval);
+                }
+            }, speed);
+        };
+
+        update();
+        media.addEventListener("change", update);
+
+        return () => {
+            clearInterval(interval);
+            media.removeEventListener("change", update);
+        };
     }, [text, speed]);
 
     return (
-        <div className={styles.typewriter}>
-            <pre aria-hidden="true">{text}</pre>
-            <pre ref={ref} />
+        <div sx={styles.typewriter}>
+            <pre aria-hidden="true" sx={[styles.terminalPre, styles.typewriterPre, styles.typewriterPlaceholder]}>
+                {text}
+            </pre>
+            <pre ref={ref} sx={[styles.terminalPre, styles.typewriterPre]} />
         </div>
     );
 }

@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
         content="Explore Dylan Yeo's software development portfolio, featuring web applications, IT projects, technical skills, certifications and professional experience." />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/masked-favicon.svg" color="#5227ff" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <meta name="google-site-verification" content="MBRAuFGSho50iCG4bGtJvFtaIf6vyxR0Y1QELHeGwSE" />
     <meta property="og:title" content="Dylan Yeo's Portfolio" />
@@ -79,6 +80,15 @@
                 });
             }, { once: true });
         }
+    </script>
+    <script>
+        try {
+            const theme = localStorage.getItem("theme");
+
+            if (theme === "light" || theme === "dark") {
+                document.documentElement.dataset.theme = theme;
+            }
+        } catch { }
     </script>
 </head>
 

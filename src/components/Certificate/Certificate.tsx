@@ -1,8 +1,9 @@
-import { Icon } from "@yaboywf/font-subsetter/react";
+import { Icon } from "@yaboywf/font-subsetter/react/stylex";
 import { useEffect, useRef, useState } from "preact/hooks";
 import LinkPreview from "../LinkPreview/LinkPreview";
 import Certificates from "./certificate.json";
-import styles from "./certificate.module.css";
+import styles from "./certificate.stylex";
+import "@stylexjs/stylex";
 
 const jxlImages = import.meta.glob("../../assets/certs/*.webp", {
     eager: true,
@@ -37,9 +38,10 @@ type HoveredLink = {
     anchorName: string;
 };
 
-const Certificate = () => {
+export default function Certificate() {
     const [hoveredLink, setHoveredLink] = useState<HoveredLink | null>(null);
     const [collapsed, setCollapsed] = useState<boolean>(true);
+    const [animated, setAnimated] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
@@ -49,7 +51,7 @@ const Certificate = () => {
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    element.classList.add(styles.animate);
+                    setAnimated(true);
                     observer.disconnect();
                 }
             },
@@ -84,14 +86,13 @@ const Certificate = () => {
     };
 
     return (
-        <div className={styles.certificate_container}>
-            <Icon style="regular" icon="file-certificate" />
-            <h2>Certificates</h2>
+        <div sx={styles.container}>
+            <Icon style="regular" icon="file-certificate" sx={styles.icon} />
+            <h2 sx={styles.title}>Certificates</h2>
 
             <div
-                className={styles.certificate_list}
                 ref={ref}
-                data-collapsed={collapsed}
+                sx={[styles.list, !collapsed && styles.expanded]}
                 // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
                 onMouseOver={showPreview}
                 // oxlint-disable-next-line jsx-a11y/mouse-events-have-key-events
@@ -100,15 +101,16 @@ const Certificate = () => {
                 onFocusOut={hidePreview}
             >
                 {Certificates.map((cert, index) => (
-                    <div key={index} className={`${styles.certificate_item}`} style={{ transitionDelay: `${index * 0.1}s` }}>
-                        <picture>
+                    <div key={index} sx={[styles.item, animated && styles.animate]} style={{ transitionDelay: `${index * 0.1}s` }}>
+                        <picture sx={styles.picture}>
                             <source srcSet={getImage(jxlImages, cert.image)} type="image/jxl" />
-                            <img src={getImage(webpImages, cert.image)} alt={cert.title} width={50} height={50} loading="lazy" decoding="async" />
+                            <img sx={styles.image} src={getImage(webpImages, cert.image)} alt={cert.title} width={50} height={50} loading="lazy" decoding="async" />
                         </picture>
 
-                        <h3>{cert.title}</h3>
-                        <p>{cert.issuer}</p>
+                        <h3 sx={styles.certificateTitle}>{cert.title}</h3>
+                        <p sx={styles.issuer}>{cert.issuer}</p>
                         <a
+                            sx={styles.link}
                             href={cert.link}
                             data-index={index}
                             target="_blank"
@@ -122,7 +124,9 @@ const Certificate = () => {
                 ))}
             </div>
 
-            <button onClick={() => setCollapsed((prev) => !prev)}>Show {collapsed ? "More" : "Less"}</button>
+            <button sx={styles.button} onClick={() => setCollapsed((prev) => !prev)}>
+                Show {collapsed ? "More" : "Less"}
+            </button>
 
             {hoveredLink && (
                 <LinkPreview
@@ -136,6 +140,4 @@ const Certificate = () => {
             )}
         </div>
     );
-};
-
-export default Certificate;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path
+        d="M9 18H19C37 18 37 46 19 46H9Z
+           M16 25V39H19C28 39 28 25 19 25Z"
+        fill="#000"
+        fill-rule="evenodd"
+    />
+    <path
+        d="M33 18H41L44 29L48 18H55L48 36V46H40V36Z"
+        fill="#000"
+    />
+</svg>

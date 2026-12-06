@@ -1,57 +1,64 @@
-import { Icon } from "@yaboywf/font-subsetter/react";
+import { Icon } from "@yaboywf/font-subsetter/react/stylex";
 import pfpJxlSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=jxl&as=srcset";
 import pfpWebp from "../../assets/pfp.png?w=800&format=webp";
 import pfpWebpSrcSet from "../../assets/pfp.png?w=400;600;800;1041&format=webp&as=srcset";
-import styles from "./intro.module.css";
+import styles from "./intro.stylex";
+import "@stylexjs/stylex";
 
 const Intro = () => {
     return (
-        <div class={styles.intro_container}>
-            <picture>
+        <div sx={styles.container}>
+            <picture sx={styles.picture}>
                 <source type="image/jxl" srcSet={pfpJxlSrcSet} sizes="(max-width: 600px) 90vw, 794px" />
                 <img
-                    className={styles.pfp}
+                    sx={styles.pfp}
                     src={pfpWebp}
                     srcSet={pfpWebpSrcSet}
                     sizes="(max-width: 600px) 90vw, 794px"
                     alt="Portrait of Dylan Yeo"
-                    width="1041"
-                    height="1511"
+                    width={1041}
+                    height={1511}
                     fetchPriority="high"
                     loading="eager"
                     decoding="async"
                 />
             </picture>
 
-            <div className={styles.background_shade}></div>
+            <div sx={styles.backgroundShade} aria-hidden="true" />
 
-            <p class={styles.sub_heading}>Hello! I'm</p>
-            <h1 class={styles.heading}>
+            <p sx={styles.subHeading}>Hello! I'm</p>
+
+            <h1 sx={styles.heading}>
                 Dylan
-                <span> Yeo</span>
+                <span sx={styles.headingOutline}> Yeo</span>
             </h1>
 
-            <div class={styles.bio}>
-                <p>Year 3 student based in Singapore pursing a Diploma in Information Technology at Temasek Polytechnic.</p>
-                <div class={styles.socials}>
-                    <a href="https://github.com/yaboywf" target="_blank" aria-label="View my GitHub profile">
-                        <Icon style="brands" icon="github" />
+            <div sx={styles.bio}>
+                <p sx={styles.bioText}>Year 3 student based in Singapore pursuing a Diploma in Information Technology at Temasek Polytechnic.</p>
+
+                <div sx={styles.socials}>
+                    <a sx={styles.socialLink} href="https://github.com/yaboywf" target="_blank" rel="noopener noreferrer" aria-label="View my GitHub profile">
+                        <Icon sx={styles.socialIcon} style="brands" icon="github" />
                     </a>
-                    <a href="https://www.linkedin.com/in/dylanyeowenfeng" target="_blank" aria-label="View my LinkedIn profile">
-                        <Icon style="brands" icon="linkedin-in" />
+
+                    <a sx={styles.socialLink} href="https://www.linkedin.com/in/dylanyeowenfeng" target="_blank" rel="noopener noreferrer" aria-label="View my LinkedIn profile">
+                        <Icon sx={styles.socialIcon} style="brands" icon="linkedin-in" />
                     </a>
-                    <a href="mailto:dylanyeowf@gmail.com" target="_blank" aria-label="Email me">
-                        <Icon style="regular" icon="envelope" />
+
+                    <a sx={styles.socialLink} href="mailto:dylanyeowf@gmail.com" aria-label="Email me">
+                        <Icon sx={styles.socialIcon} style="regular" icon="envelope" />
                     </a>
-                    <a href="https://www.instagram.com/yaboywf/" target="_blank" aria-label="View my Instagram profile">
-                        <Icon style="brands" icon="instagram" />
+
+                    <a sx={styles.socialLink} href="https://www.instagram.com/yaboywf/" target="_blank" rel="noopener noreferrer" aria-label="View my Instagram profile">
+                        <Icon sx={styles.socialIcon} style="brands" icon="instagram" />
                     </a>
-                    <a href="https://t.me/yaboywf" target="_blank" aria-label="View my Telegram profile">
-                        <Icon style="brands" icon="telegram" />
+
+                    <a sx={styles.socialLink} href="https://t.me/yaboywf" target="_blank" rel="noopener noreferrer" aria-label="View my Telegram profile">
+                        <Icon sx={styles.socialIcon} style="brands" icon="telegram" />
                     </a>
                 </div>
 
-                <a href="/portfolio.pdf" download="portfolio.pdf">
+                <a sx={styles.button} href="/portfolio.pdf" download="portfolio.pdf">
                     View my Resume
                 </a>
             </div>

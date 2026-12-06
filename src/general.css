@@ -1,59 +1,83 @@
-@font-face {
-	font-family: "Geist";
-	src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
-	font-style: normal;
-	font-weight: 100 900;
-	font-display: swap;
+@layer reset, base, components, stylex, accessibility;
+
+@layer reset {
+
+    *,
+    *::before,
+    *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 }
 
-:root {
-	font-family: "Geist", sans-serif;
+@layer reset {
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            animation-delay: 0s !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important;
+            scroll-behavior: auto !important;
+        }
+
+        :root::view-transition-old(root),
+        :root::view-transition-new(root) {
+            animation-duration: 0.3s;
+            animation-timing-function: ease-in-out;
+        }
+    }
 }
 
-*,
-*::before,
-*::after {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+@layer base {
+    @font-face {
+        font-family: "Geist";
+        src: url("/webfonts/geist-subset.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    :root {
+        font-family: "Geist", sans-serif;
+        color-scheme: light dark;
+    }
+
+    :root[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+    }
+
+    html {
+        scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+        display: none;
+    }
 }
 
-.background {
-	width: 100vw;
-	height: 100vh;
-	z-index: -1;
-	position: fixed;
-	background-color: #fafafa;
-    background-image:
-        linear-gradient(
-            rgb(0 0 0 / 3%) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgb(0 0 0 / 3%) 1px,
-            transparent 1px
-        );
-    background-size: 32px 32px;
+@layer accessibility {
+    @media (forced-colors: active) {
+        button {
+            border: 1px solid ButtonText;
+        }
+
+        a {
+            color: LinkText;
+        }
+    }
 }
 
-main {
-	display: flex;
-	justify-content: center;
-	flex-direction: column;
-	overflow: hidden;
-}
-
-html {
-    scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-    display: none;
-}
-
-@media screen and (width <= 400px) {
-	h2 {
-		font-size: 15vw !important;
-	}
+@media screen and (width <=400px) {
+    h2 {
+        font-size: 15vw !important;
+    }
 }

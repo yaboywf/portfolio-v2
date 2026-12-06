@@ -1,15 +1,15 @@
-import { Icon } from "@yaboywf/font-subsetter/react";
+import { Icon } from "@yaboywf/font-subsetter/react/stylex";
 import { useEffect, useRef, useState } from "preact/hooks";
-import styles from "./experience.module.css";
+import styles from "./experience.stylex";
 import Typewriter from "./TypeWriter";
+import "@stylexjs/stylex";
 
-const text = `Experiences Overview
--------------------------------------------------------
-
-[ WORK EXPERIENCE ] 
-- Temporary Warehouse Assistant @ Singapore Post (Part-Time)
-- Temporary Phone Handler @ Mercantile Pacific Asia Pte. Ltd. (Part-Time)
-- Assistant Manager @ Advanced Remanufacturing and Technology Centre (ARTC) (Internship)
+const text = `
+[ WORK EXPERIENCE ]
+[ ROLE ]                            [ Company ]                                             [ PERIOD ]   
+- Temporary Warehouse Assistant     Singapore Post Ltd.                                     Part-Time
+- Temporary Phone Handler           Mercantile Pacific Asia Pte. Ltd.                       Part-Time
+- Assistant Manager                 Advanced Remanufacturing and Technology Centre (ARTC)   Internship
 
 -------------------------------------------------------
 END OF FILE
@@ -40,19 +40,19 @@ const Experience = () => {
     }, []);
 
     return (
-        <div ref={sectionRef} className={styles.experience_container}>
-            <Icon style="regular" icon="briefcase" />
-            <h2>Work Experience</h2>
+        <div ref={sectionRef} sx={styles.container}>
+            <Icon style="regular" icon="briefcase" sx={styles.icon} />
+            <h2 sx={styles.title}>Work Experience</h2>
 
-            <div className={styles.terminal_container}>
-                <div className={styles.terminal_header}>
-                    <div className={`${styles.circle} ${styles.red}`}></div>
-                    <div className={`${styles.circle} ${styles.yellow}`}></div>
-                    <div className={`${styles.circle} ${styles.green}`}></div>
-                    <div className={styles.terminal_title}>Terminal</div>
+            <div sx={styles.terminal}>
+                <div sx={styles.terminalHeader}>
+                    <div sx={[styles.circle, styles.red]} />
+                    <div sx={[styles.circle, styles.yellow]} />
+                    <div sx={[styles.circle, styles.green]} />
+                    <div>~/Dylan/Experience</div>
                 </div>
 
-                <div className={styles.terminal_body}>
+                <div sx={styles.terminalBody}>
                     <p>$ cat experience.txt</p>
                     {shouldType && <Typewriter text={text} />}
                 </div>

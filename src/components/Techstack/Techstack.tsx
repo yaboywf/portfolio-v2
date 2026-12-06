@@ -1,9 +1,11 @@
+import { utilities } from "../../theme.stylex";
 import { Icon } from "@iconify-icon/react";
-import { Icon as CustomIcon } from "@yaboywf/font-subsetter/react";
+import { Icon as CustomIcon } from "@yaboywf/font-subsetter/react/stylex";
 import { useRef, useEffect, useState } from "preact/hooks";
 import type { ComponentProps } from "preact";
 import data from "./techstack.json";
-import styles from "./techstack.module.css";
+import styles from "./techstack.stylex";
+import "@stylexjs/stylex";
 
 type Category = keyof typeof data;
 type Item = {
@@ -33,7 +35,6 @@ export default function Techstack() {
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setShowIcons(true);
-                    element.classList.add(styles.animate);
                     observer.disconnect();
                 }
             },
@@ -47,29 +48,29 @@ export default function Techstack() {
     }, []);
 
     return (
-        <div class={styles.techstack_container}>
-            <CustomIcon style="regular" icon="terminal" />
-            <h2>Tech Stack</h2>
-            <p>Tools I use to design, build and ship products</p>
+        <div sx={styles.container}>
+            <CustomIcon style="regular" icon="terminal" sx={styles.icon} />
+            <h2 sx={styles.title}>Tech Stack</h2>
 
-            <div class={styles.techstack_grid} ref={gridRef}>
+            <div sx={[utilities.grid(350), styles.grid]} ref={gridRef}>
                 {Object.entries(data).map(([key, value], i) => (
-                    <div class={styles.techstack_group} key={key} style={{ transitionDelay: `${i * 200}ms` }}>
-                        <div class={styles.techstack_header}>
+                    <div sx={[styles.group, showIcons && styles.animate]} key={key} style={{ transitionDelay: `${i * 200}ms` }}>
+                        <div sx={[styles.header, styles.truncate]}>
                             <CustomIcon style="regular" icon={icons[key as Category]} />
                             <h3>{key}</h3>
                         </div>
-                        <div class={styles.techstack_items}>
+
+                        <div sx={[utilities.grid(150), styles.items]}>
                             {value.map((item: Item) => (
-                                <div class={styles.techstack_item} key={item.name}>
+                                <div sx={styles.item} key={item.name}>
                                     {item.custom ? (
                                         <img src={`/techstack/${item.icon}.svg`} width="25" height="25" loading="lazy" alt={item.name} />
                                     ) : showIcons ? (
-                                        <Icon icon={item.icon} width="25" height="25" noobserver />
+                                        <Icon icon={item.icon} width="24" height="24" noobserver />
                                     ) : (
-                                        <span className={styles.icon_placeholder} aria-hidden="true" />
+                                        <span sx={styles.iconPlaceholder} aria-hidden="true" />
                                     )}
-                                    <span>{item.name}</span>
+                                    <span sx={styles.truncate}>{item.name}</span>
                                 </div>
                             ))}
                         </div>

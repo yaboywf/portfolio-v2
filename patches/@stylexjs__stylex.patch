@@ -1,0 +1,32 @@
+diff --git a/lib/es/types/StyleXCSSTypes.d.ts b/lib/es/types/StyleXCSSTypes.d.ts
+index b47215514e62c44852b484b8d27ab7ef7b6e01de..1d9f3d8d8e2d6cdf942a3a2b97b37434a5e5f310 100644
+--- a/lib/es/types/StyleXCSSTypes.d.ts
++++ b/lib/es/types/StyleXCSSTypes.d.ts
+@@ -581,7 +581,7 @@ type pointerEvents =
+   | 'all'
+   | 'inherit';
+ type position = 'static' | 'relative' | 'absolute' | 'sticky' | 'fixed';
+-type positionArea =
++type positionAreaKeyword =
+   | 'top'
+   | 'left'
+   | 'bottom'
+@@ -594,7 +594,17 @@ type positionArea =
+   | 'span-inline-start'
+   | 'span-inline-end'
+   | 'span-block-start'
+-  | 'span-block-end';
++  | 'span-block-end'
++  | 'span-top'
++  | 'span-bottom'
++  | 'span-left'
++  | 'span-right'
++  | 'span-all';
++
++type positionArea =
++  | 'none'
++  | positionAreaKeyword
++  | `${positionAreaKeyword} ${positionAreaKeyword}`;
+ type positionVisibility = 'always' | 'anchors-visible' | 'no-overflow';
+ type quotes = string | 'none';
+ type resize = 'none' | 'both' | 'horizontal' | 'vertical';

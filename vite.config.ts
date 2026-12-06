@@ -1,11 +1,13 @@
+import { Features } from "lightningcss";
 import { visualizer } from "rollup-plugin-visualizer";
 import { imagetools } from "vite-imagetools";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import type {} from "@yaboywf/font-subsetter/vite";
 import preact from "@preact/preset-vite";
+import stylex from "@stylexjs/unplugin";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     fmt: {
         printWidth: 180,
         tabWidth: 4,
@@ -82,6 +84,19 @@ export default defineConfig({
     },
 
     plugins: lazyPlugins(() => [
+        stylex.vite({
+            sxPropName: "sx",
+            useCSSLayers: {
+                before: ["reset"],
+                prefix: "stylex",
+            },
+            dev: mode === "development",
+            devMode: "full",
+            lightningcssOptions: {
+                exclude: Features.LightDark,
+            },
+        }),
+
         preact({
             prerender: {
                 enabled: true,
@@ -140,4 +155,4 @@ export default defineConfig({
 
         include: ["regular:fa-code", "regular:fa-server", "regular:fa-database", "regular:fa-mobile", "regular:fa-gamepad", "regular:fa-infinity"],
     },
-});
+}));
